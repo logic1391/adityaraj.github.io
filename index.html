@@ -307,7 +307,20 @@
   color: white;
   margin-left: 6px;
   text-shadow: 0 0 4px rgba(255, 255, 255, 0.3);
-}.languages
+}
+
+    /* Small phones: narrower cards so the arrows sit beside the reel, not on it */
+    @media (max-width: 480px) {
+      .carousel-item {
+        flex: 0 0 72%;
+      }
+      .carousel-arrow.left {
+        left: 2px;
+      }
+      .carousel-arrow.right {
+        right: 2px;
+      }
+    }
 
   </style>
   <!-- Font Awesome CDN for icons -->
@@ -321,7 +334,7 @@
 <body>
   <!-- Profile + About Section -->
   <img
-  src="https://github.com/logic1391/adityaraj.github.io/blob/main/profile_pic.png?raw=true"
+  src="profile_pic.png"
   alt="Aditya Raj"
   class="profile-image floating"
   />
@@ -338,17 +351,17 @@
     <div class="skills-heading">Skills :</div>
     <div class="skills-section">
       <div class="lang-aftereffects">
-  <img src="https://github.com/logic1391/adityaraj.github.io/blob/main/after-effects_9814095.png?raw=true" alt="After Effects" style="width:20px; height:20px; margin-right:3px;" />
+  <img src="after-effects_9814095.png" alt="After Effects" style="width:20px; height:20px; margin-right:3px;" />
   After Effects
 </div>
 
 <div class="lang-photoshop">
-  <img src="https://github.com/logic1391/adityaraj.github.io/blob/main/adobe-photoshop_5210800.png?raw=true" alt="Photoshop" style="width:20px; height:20px; margin-right:3px;" />
+  <img src="adobe-photoshop_5210800.png" alt="Photoshop" style="width:20px; height:20px; margin-right:3px;" />
   Photoshop
 </div>
 
 <div class="lang-premierepro">
-  <img src="https://github.com/logic1391/adityaraj.github.io/blob/main/premiere-pro_9814226.png?raw=true" alt="Premiere Pro" style="width:20px; height:20px; margin-right:3px;" />
+  <img src="premiere-pro_9814226.png" alt="Premiere Pro" style="width:20px; height:20px; margin-right:3px;" />
   Premiere Pro
 </div>
 
@@ -393,7 +406,7 @@
   <!-- Carousel Section -->
   <h2 class="section-title">Video Editing Showcase</h2>
 <div class="carousel-container">
-  <button class="carousel-arrow left" onclick="moveCarousel(-1)">&#8592;</button>
+  <button class="carousel-arrow left" aria-label="Previous video">&#8592;</button>
   <div class="carousel" id="carousel">
     <div class="carousel-item">
       <iframe src="https://www.instagram.com/reel/DMe4ksJB2IF/embed" allowfullscreen loading="lazy"></iframe>
@@ -414,7 +427,7 @@
       <iframe src="https://www.instagram.com/reel/DAIhnmLoR9y/embed" allowfullscreen loading="lazy"></iframe>
     </div>
   </div>
-  <button class="carousel-arrow right" onclick="moveCarousel(1)">&#8594;</button>
+  <button class="carousel-arrow right" aria-label="Next video">&#8594;</button>
 </div>
 
 
@@ -472,47 +485,6 @@
     window.addEventListener("load", () => updateCarousel(false));
     window.addEventListener("resize", () => updateCarousel(false));
   </script>
-<script>
-  // Renamed to avoid redeclaration
-  const carousel2 = document.getElementById("carousel");
-  const items2 = carousel2.children;
-  // let currentIndex = 0; // Removed duplicate declaration
-
-  function updateCarousel2() {
-    const total = items2.length;
-
-    for (let i = 0; i < total; i++) {
-      items2[i].classList.remove("center", "side", "hidden");
-    }
-
-    // Mark center item
-    items2[currentIndex].classList.add("center");
-
-    // Previous
-    const prevIndex = (currentIndex - 1 + total) % total;
-    items2[prevIndex].classList.add("side");
-
-    // Next
-    const nextIndex = (currentIndex + 1) % total;
-    items2[nextIndex].classList.add("side");
-
-    // Hide all others
-    for (let i = 0; i < total; i++) {
-      if (![currentIndex, prevIndex, nextIndex].includes(i)) {
-        items2[i].classList.add("hidden");
-      }
-    }
-  }
-
-  function moveCarousel2(direction) {
-    const total = items2.length;
-    currentIndex = (currentIndex + direction + total) % total;
-    updateCarousel2();
-  }
-
-  // Initialize on load
-  updateCarousel2();
-</script>
 
 </body>
 </html>
